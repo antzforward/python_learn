@@ -97,10 +97,12 @@ print(id(b),id(a),id(d),c) # 变化了
 # 因为list是混合类型的，所以+= 就有变化了
 
 # 在不可变的tuple里面塞个对象，然后修改对象的情况
+# 不可变的tuple变得可变了，破坏了语法含义。
 print('可变的list 放在不可变的tuple里面的结果')
 a = [12,13]
 b =(1,2,3,a)
-print( b )
+print( id(a),b )
 a += [20,30,50,100]
-print( b )# 确实就变化了
+print( id(a),b )# 确实就变化了
+
 

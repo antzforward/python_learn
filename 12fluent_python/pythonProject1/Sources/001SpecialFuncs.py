@@ -54,6 +54,8 @@ suit_values = dict(spades=3, hearts=2, diamonds=1, clubs=0)
 def spades_high( card ):
     rank_value = FrenchDeck.ranks.index( card.rank )
     # 牌号索引 2-A的index * 4 + 牌符号的index
+    #正常的应该是suit的index*ranks len+ rank—index吧=这是错的，优先级在suit了，就是黑桃>方片了
+    #还是正常的先比大小，在比花色才对。
     return rank_value * len( suit_values) + suit_values[card.suit]
 
 print( spades_high(choice(deck)) )#6
@@ -103,3 +105,4 @@ print(Vector(1.2,3.4))
 repr(Vector(5.6,7.8)) # 直接不打印在console里面了。
 print('str :%s'%Vector(1.2,3.4))
 print('repr :%r'%Vector(1.2,3.4))
+
