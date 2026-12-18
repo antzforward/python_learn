@@ -6,7 +6,7 @@ from sympy.calculus.util import continuous_domain
 from sympy.solvers.inequalities import solve_univariate_inequality
 
 # 设置绘图样式
-plt.style.use('seaborn-whitegrid')
+plt.style.use('seaborn-v0_8-whitegrid')
 import matplotlib
 matplotlib.rcParams['font.sans-serif'] = ['WenQuanYi Micro Hei', 'SimHei', 'Microsoft YaHei']  # 常用支持中文的字体
 matplotlib.rcParams['axes.unicode_minus'] = False  # 正确显示负号

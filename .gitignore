@@ -126,6 +126,9 @@ celerybeat.pid
 # Environments
 .env
 .venv
+/.venvs/
+/.ruff_cache/
+/build/
 env/
 venv/
 ENV/
