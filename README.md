@@ -2,6 +2,20 @@
 
 Python 库与科学计算练习。主环境使用 Windows x64、CPython 3.13 和 uv。依赖由 [pyproject.toml](pyproject.toml) 声明，[uv.lock](uv.lock) 固定解析结果。原来使用的 Conda 环境可以继续保留。
 
+## 40 课走读与实练
+
+[逐课目录与作答入口](lessons/README.md)包含 32 门主线、8 门选修和 120 个级别。[工程与图形计算路线](docs/python-roadmap.md)列出先修和穿插顺序。前 12 门从已有脚本走到可复验的高度场数据包，之后按数学参考、信号处理、资产工具和实验报告逐步展开。[评分说明](docs/python-assessment.md)列出各类练习如何识别误判。
+
+每课只改 answer.py。走读时可用前两条命令校准，不记录个人分数。开始实练后再使用第三条。首次使用需先安装 uv，见下节。
+
+```powershell
+.\learn.bat grade P01 --check --seed 17
+.\learn.bat grade core --check --seed 17
+.\learn.bat grade P01 --quiz
+```
+
+[选修课环境和验收边界](docs/python-assessment.md)单独列出。未装 DCC 宿主时可运行数据检查，不可用它替代宿主成绩。
+
 ## 第一次运行
 
 在已安装 uv 的 PowerShell 或 CMD 中进入仓库根目录，运行以下命令。首次同步需要网络；后续无需手动激活虚拟环境。
@@ -23,7 +37,7 @@ VS Code 默认解释器为 `.venv\Scripts\python.exe`。若工作区已缓存旧
 | --- | --- |
 | `.\learn.bat doctor` | 实际解释器、UTF-8 状态和主要包版本 |
 | `.\learn.bat audit` | 编译检查历史练习目录和根目录的 Python 文件，空文件单独列出，不执行示例 |
-| `.\learn.bat test` | 导入基础库并在临时目录运行选定的 NumPy、SymPy、SciPy、Matplotlib 和 NetworkX 示例，无需显示窗口 |
+| `.\learn.bat test` | 导入基础库、运行选定科学计算示例，并在临时副本里自检评分器，无需显示窗口 |
 | `.\learn.bat gpu vulkan` | 使用 Vulkan 运行 [Slang 缓冲区探针](tools/buffer_probe.slang) |
 | `.\learn.bat gpu d3d12` | 使用 D3D12 运行同一探针 |
 | `uv pip check` | 检查已安装包的版本依赖 |

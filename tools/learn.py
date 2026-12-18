@@ -94,6 +94,11 @@ def gpu(backend):
 
 
 def main():
+    if sys.argv[1:2] == ["grade"]:
+        from grade import main as grade_main
+
+        del sys.argv[1]
+        return grade_main()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["doctor", "test", "audit", "gpu", "run", *PROFILES])
     parser.add_argument("script", nargs="?")
