@@ -63,6 +63,7 @@ print('fastest is  listcomp+walrus')
 
 colors = ['black', 'white','red']
 sizes = ['S','M','L','2L','3L','4L']
+# 跟c++里面的笛卡尔展开一样 cartesian_product
 # 直接生成 list
 tshirts = [(color, size)    for color in colors 
                             for size in sizes] 
@@ -96,9 +97,10 @@ for country, _ in traveler_ids:#不需要的用under line来表示
 city, _, pop, _, _ = ('Tokyo', 2003, 32450, 0.66, 8014)
 print('%s/%s' % (city,pop))
 # 测试一下自己的想法，想要首尾的,*_的用法，直接用* 是不行的
+# 这个跟python传入多参数中的替代多传入的情况一致。
 city,*_,area=('Tokyo', 2003, 32450, 0.66, 8014)
 print('%s/%s' % (city,area))
-# 可以用*name 把不要的解锁到一起，表示不知道多少的，数量靠推导的。
+# 可以用*name 把不要的解锁到一起，表示不知道多少的，数量靠推导的。最后只有一个
 city,*mid,_=('Tokyo', 2003, 32450, 0.66, 8014)
 print('%s/%s' % (city,mid))
 #使用*运算符把一个可迭代对下拆开作为函数的参数
@@ -140,6 +142,7 @@ metro_areas = [
     ('Sao Paulo', 'BR', 19.649, (-23.547778, -46.635833)),
 ]
 #这里的format还挺好用的，就是要理解它的语法了。
+# cpp的format 基本差不多的用法。
 print('{:15} | {:^9} | {:^9}'.format('', 'lat.', 'long.'))
 fmt = '{:15} | {:9.4f} | {:9.4f}'
 for name, cc, pop, (latitude, longitude) in metro_areas:
@@ -167,5 +170,18 @@ LatLong = namedtuple('LatLong', 'lat long')
 delhi_data = ('Delhi NCR', 'IN', 21.935, LatLong(28.613889, 77.208889))
 delhi = City._make(delhi_data)#与City(*delhi_data)一样的
 print(delhi._asdict())
-[print(key + ':', value) for key, value in delhi._asdict().items()]
+[print(key + ':', value,end=' ') for key, value in delhi._asdict().items()]
 # 清楚field 的内容
+# 使用 dunder 加入提供了默认operator 情况。
+# 这里还增加一些列表或元组的方法和属性的测试
+'''
+如果要把元组当作列表来用的话，最好先了解一下它们的相似度如何。在表 2-1 中可以清
+楚地看到，除了跟增减元素相关的方法之外，元组支持列表的其他所有方法。还有一个例
+外，元组没有 __reversed__ 方法，但是这个方法只是个优化而
+已，reversed(my_tuple) 这个用法在没有 __reversed__ 的情况下也是合法的。
+'''
+beijing_data = ('BeiJing','CN',21.893,LatLong(116.40753,  39.90403))
+# add ,支持但是没啥用，构造成一个特大的新类型tuple，不是按item进行add操作的。
+a = City(*delhi_data).__add__(City(*beijing_data))
+print( a )
+# 之后的默认dunder 操作就放弃吧。

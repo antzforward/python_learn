@@ -1,5 +1,7 @@
 # python_learn
 
+跨项目走读请打开[140 课统一顺序](file:///H:/slang-quicklearn-examples/docs/learning-order-140.md)与[新会话交接](file:///H:/slang-quicklearn-examples/docs/session-handoff.md)。本地总表在 Slang 仓库，运行本项目仍用原课号。
+
 Python 库与科学计算练习。主环境使用 Windows x64、CPython 3.13 和 uv。依赖由 [pyproject.toml](pyproject.toml) 声明，[uv.lock](uv.lock) 固定解析结果。原来使用的 Conda 环境可以继续保留。
 
 ## 40 课走读与实练
